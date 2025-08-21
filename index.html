@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joy Novel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Noto Sans Thai", sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    section {
+      padding: 80px 35px;
+      min-height: 100vh;
+      margin-bottom: 5cm;   /* ✅ ระยะห่างระหว่างแต่ละหน้า */
+    }
+
+    /* เมนูด้านบน */
+    .topnav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    .topnav a {
+      text-decoration: none;
+      font-size: 1.2rem;
+      color: #333;
+    }
+    .topnav a:hover { color: #e67e22; }
+
+    /* แถบสี */
+    .color-bars {
+      display: flex;
+      width: 100%;
+      height: 200px;
+      margin-top: 60px;
+    }
+    .bar { flex: 1; border: 2px solid black; }
+    .bar1{background:#e6d6bb;}
+    .bar2{background:#d8a691;}
+    .bar3{background:#e58b55;}
+    .bar4{background:#d6bb74;}
+    .bar5{background:#e8d4c7;}
+    .bar6{background:#9d9361;}
+
+    .center-box {
+      text-align: center;
+      margin-top: -120px;
+      background: white;
+      padding: 20px 40px;
+      display: inline-block;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    /* แบนเนอร์ */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+    }
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .banner-text {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      color: #f5a623;
+    }
+
+    /* Card */
+    .novel-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+      justify-content: center;
+    }
+    .novel-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 10px;
+      width: 160px;
+      text-align: center;
+    }
+    .novel-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .views {
+      color: #e74c3c;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: #fdfcf8;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .title { font-size: 28px; font-weight: bold; margin-bottom: 15px; }
+    .menu { display: flex; justify-content: space-around; font-size: 18px; margin-bottom: 20px; }
+
+    .post, .msg {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+      border-bottom: 1px solid #aaa;
+      padding-bottom: 10px;
+    }
+
+    .avatar { width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; }
+    .avatar-large { width: 120px; height: 120px; border-radius: 50%; }
+
+    .post-content { text-align: left; }
+    .post-content h2 { margin: 0; }
+    .tag { color: blue; }
+    .actions span { margin-right: 15px; }
+
+    .profile-info { text-align: center; }
+    .stats { margin-top: 15px; display: flex; justify-content: space-around; font-size: 14px; }
+
+    /* เมนูล่าง */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      border-top: 2px solid #ccc;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- เมนู -->
+  <nav class="topnav">
+    <a href="#home">Home</a>
+    <a href="#joy">Joy</a>
+    <a href="#novel">นิยาย</a>
+    <a href="#live">ไลฟ์</a>
+    <a href="#Feed">ฟีด</a>
+    <a href="#lnbox">กล่องข้อความ</a>
+    <a href="#profile">โปรไฟล์</a>
+  </nav>
+  
+  <!-- Home -->
+  <section id="home">
+    <div class="color-bars">
+      <div class="bar bar1"></div><div class="bar bar2"></div><div class="bar bar3"></div>
+      <div class="bar bar4"></div><div class="bar bar2"></div><div class="bar bar3"></div>
+    </div>
+    <div class="center-box">
+      <h1>แหล่งรวมนิยายที่หลายคนตามหา</h1>
+    </div>
+  </section>
+
+  <!-- Joy -->
+  <section id="joy">
+    <div class="banner">
+      <img src="เขรมจิรา.png" alt="banner">
+      <h1 class="banner-text">เขมจิราต้องรอด</h1>
+    </div>
+    <div class="novel-list">
+      <div class="novel-card"><img src="พระเอกตัวร้าย.png"><p class="views">437,576</p><h3>เมื่อพระเอกตัวร้าย...</h3></div>
+      <div class="novel-card"><img src="เสน่หา.png"><p class="views">1,329,848</p><h3>เสน่หาเพียงเธอ</h3></div>
+      <div class="novel-card"><img src="ตกหลุมรัก.png"><p class="views">1,531,661</p><h3>Engineering Kingdom</h3></div>
+      <div class="novel-card"><img src="ย้อยเวลา.png"><p class="views">3,374,896</p><h3>ย้อยเวลามาเป็นพระชายาไขคดี</h3></div>
+      <div class="novel-card"><img src="คุณไสย์.png"><p class="views">208,012,017</p><h3>คุณไสยไตรเดือน</h3></div>
+    </div>
+  </section>
+
+  <!-- Novel -->
+  <section id="novel">
+    <h2>นิยาย</h2>
+    <p>📦 คลังนิยาย 🍭 Free Candy 🏆 เรื่อง 100 อันดับ 🌐 นิยายแปลสุดฮิต 🌸 กรอบรูปพิเศษ 🖼️ ธีมจอยแชท 🌠 เอฟเฟกต์ทางเข้า 🎵 กรอบหน้าปกไลฟ์ 🔮 จอยเปย์น่าอ่าน 🟣 VIP Level 🎯 EXP Level 😀 สติกเกอร์ 🎡 จอยวงล้อ</p>
+
+    <div class="novel-list">
+      <div class="novel-card"><img src="แวมไพร์.png"><p class="views">29,151,033</p><h3>รักนะ นายแวมไพร์</h3></div>
+      <div class="novel-card"><img src="อย่าตีกัน.png"><p class="views">467,789</p><h3>กูบอกแล้วอย่าตีกัน</h3></div>
+      <div class="novel-card"><img src="อุ่นรัก.png"><p class="views">136,890</p><h3>อัยย์อุ่นรัก</h3></div>
+      <div class="novel-card"><img src="me (2).png"><p class="views">1,058,654</p><h3>me and he</h3></div>
+    </div>
+  </section>
+
+  <!-- Live -->
+  <section id="live">
+    <h2>ไลฟ์</h2>
+    <div class="novel-list">
+      <div class="novel-card"><img src="100.35.png"><p class="views">LIVE 145.3k</p><h3>100.3M 💬 / 259.5M ❤️</h3></div>
+      <div class="novel-card"><img src="15.8.png"><p class="views">LIVE 145.3k</p><h3>15.8M 💬 / 59.55M ❤️</h3></div>
+      <div class="novel-card"><img src="10.35.png"><p class="views">LIVE 1.5k</p><h3>10.3M 💬 / 25.5M ❤️</h3></div> 
+      <div class="novel-card"><img src="12.3.png"><p class="views">LIVE 1.5k</p><h3>12.3M 💬 / 5.5M ❤️</h3></div>
+    </div>
+  </section>
+
+  <!-- Feed -->
+  <section id="Feed">
+    <h1 class="title">ฟีด</h1>
+    <nav class="menu">
+      <span>กำลังติดตาม</span>
+      <span>ยอดนิยม</span>
+      <span>กลุ่ม</span>
+      <span>ทั้งหมด</span>
+    </nav>
+    <div class="post">
+      <img src="PK.J.M.png" class="avatar" alt="avatar">
+      <div class="post-content">
+        <h2>PK.J.M</h2>
+        <p>ตอนใหม่เจอกันพรุ่งนี้นะทุกคนนนน</p>
+        <p class="tag">#ซ่อนเป็นซ่อนตาย</p>
+        <div class="actions">
+          <span>❤️ 20.3K</span>
+          <span>💬 2.3K</span>
+        </div>
+      </div>
+    </div>
+    <img src="หมาสีเหลือง.png" class="banner" alt="banner">
+  </section>
+
+  <!-- lnbox -->
+  <section id="lnbox">
+    <h1 class="title">กล่องข้อความ</h1>
+    <div class="msg">
+      <img src="PK.J.M.png" class="avatar" alt="avatar">
+      <p><b>PK.J.M</b> ; ซ่อนเป็น ซ่อนตาย <br>ได้เพิ่มตอนใหม่แล้ว</p>
+    </div>
+    <div class="msg">
+      <img src="MOON.png" class="avatar" alt="avatar">
+      <p><b>MOON</b> ; มีเรื่องใหม่แล้วนะ</p>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile">
+    <h1 class="title">โปรไฟล์</h1>
+    <div class="profile-info">
+      <img src="โปรไฟล์.png" class="avatar-large" alt="me">
+      <h2>ชื่อ: กชกร คำชาย</h2>
+      <p>IG: nnn._.nnn07</p>
+      <p>83 กำลังติดตาม • 213.4K ผู้ติดตาม</p>
+      <div class="stats">
+        <span>49 เรื่อง</span>
+        <span>43.6B จอย</span>
+        <span>473.4K เหรียญ</span>
+        <span>76.7K แคนดี้</span>
+        <span>1.1K หัวใจ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- เมนูล่าง -->
+  <footer class="bottom-nav">
+    <span>🏠</span>
+    <span>📑</span>
+    <span>🎤</span>
+    <span>📒</span>
+    <span>📩</span>
+  </footer>
+
+</body>
+</html>
